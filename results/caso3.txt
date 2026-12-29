@@ -1,0 +1,120 @@
+====================================
+       UNIVERSIDAD MODELO
+       MATEMATICAS DISCRETAS
+       PROYECTO ORDINARIO
+             EQUIPO 02
+====================================
+
+ALGORITMO FORD-FULKERSON
+
+--- INFORMACION DE LA RED ---
+Cantidad de nodos: 4
+Fuente: S
+Sumidero: T
+
+Nodos:
+1 . S
+2 . A
+3 . B
+4 . T
+
+--- RED ORIGINAL ---
+S -> A | Capacidad: 8
+S -> B | Capacidad: 5
+A -> B | Capacidad: 3
+A -> T | Capacidad: 5
+B -> T | Capacidad: 9
+
+--- MATRIZ DE CAPACIDADES ---
+	S	A	B	T	
+S	0	8	5	0	
+A	0	0	3	5	
+B	0	0	0	9	
+T	0	0	0	0	
+
+--- ITERACION 1 ---
+Camino aumentante: S -> A -> T
+Cuello de botella: 5
+
+Cambios en capacidades residuales:
+S -> A : 8 -> 3
+A -> S (inverso): 0 -> 5
+A -> T : 5 -> 0
+T -> A (inverso): 0 -> 5
+
+Flujo acumulado: 5
+
+--- MATRIZ RESIDUAL ---
+  S	A	B	T	
+S	0	3	5	0	
+A	5	0	3	0	
+B	0	0	0	9	
+T	0	5	0	0	
+
+--- ITERACION 2 ---
+Camino aumentante: S -> B -> T
+Cuello de botella: 5
+
+Cambios en capacidades residuales:
+S -> B : 5 -> 0
+B -> S (inverso): 0 -> 5
+B -> T : 9 -> 4
+T -> B (inverso): 0 -> 5
+
+Flujo acumulado: 10
+
+--- MATRIZ RESIDUAL ---
+  S	A	B	T	
+S	0	3	0	0	
+A	5	0	3	0	
+B	5	0	0	4	
+T	0	5	5	0	
+
+--- ITERACION 3 ---
+Camino aumentante: S -> A -> B -> T
+Cuello de botella: 3
+
+Cambios en capacidades residuales:
+S -> A : 3 -> 0
+A -> S (inverso): 5 -> 8
+A -> B : 3 -> 0
+B -> A (inverso): 0 -> 3
+B -> T : 4 -> 1
+T -> B (inverso): 5 -> 8
+
+Flujo acumulado: 13
+
+--- MATRIZ RESIDUAL ---
+  S	A	B	T	
+S	0	0	0	0	
+A	8	0	0	0	
+B	5	3	0	1	
+T	0	5	8	0	
+
+No existen mas caminos aumentantes.
+
+--- RESULTADO FINAL ---
+Flujo maximo: 13
+
+Flujo / capacidad:
+S -> A : 8 / 8
+S -> B : 5 / 5
+A -> B : 3 / 3
+A -> T : 5 / 5
+B -> T : 8 / 9
+
+--- CORTE MINIMO ---
+Nodos alcanzables:
+S 
+Nodos no alcanzables:
+A B T 
+
+Arcos del corte minimo:
+S -> A | Capacidad: 8
+S -> B | Capacidad: 5
+
+Capacidad del corte minimo: 13
+Verificacion correcta.
+Flujo maximo = Corte minimo
+
+--- FIN DEL REPORTE ---

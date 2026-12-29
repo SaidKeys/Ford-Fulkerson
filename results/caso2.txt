@@ -1,0 +1,147 @@
+====================================
+       UNIVERSIDAD MODELO
+       MATEMATICAS DISCRETAS
+       PROYECTO ORDINARIO
+             EQUIPO 02
+====================================
+
+ALGORITMO FORD-FULKERSON
+
+--- INFORMACION DE LA RED ---
+Cantidad de nodos: 6
+Fuente: S
+Sumidero: T
+
+Nodos:
+1 . S
+2 . V1
+3 . V2
+4 . V3
+5 . V4
+6 . T
+
+--- RED ORIGINAL ---
+S -> V1 | Capacidad: 16
+S -> V2 | Capacidad: 13
+V1 -> V2 | Capacidad: 10
+V1 -> V3 | Capacidad: 12
+V2 -> V1 | Capacidad: 4
+V2 -> V4 | Capacidad: 14
+V3 -> V2 | Capacidad: 9
+V3 -> T | Capacidad: 20
+V4 -> V3 | Capacidad: 7
+V4 -> T | Capacidad: 4
+
+--- MATRIZ DE CAPACIDADES ---
+	S	V1	V2	V3	V4	T	
+S	0	16	13	0	0	0	
+V1	0	0	10	12	0	0	
+V2	0	4	0	0	14	0	
+V3	0	0	9	0	0	20	
+V4	0	0	0	7	0	4	
+T	0	0	0	0	0	0	
+
+--- ITERACION 1 ---
+Camino aumentante: S -> V1 -> V3 -> T
+Cuello de botella: 12
+
+Cambios en capacidades residuales:
+S -> V1 : 16 -> 4
+V1 -> S (inverso): 0 -> 12
+V1 -> V3 : 12 -> 0
+V3 -> V1 (inverso): 0 -> 12
+V3 -> T : 20 -> 8
+T -> V3 (inverso): 0 -> 12
+
+Flujo acumulado: 12
+
+--- MATRIZ RESIDUAL ---
+  S	V1	V2	V3	V4	T	
+S	0	4	13	0	0	0	
+V1	12	0	10	0	0	0	
+V2	0	4	0	0	14	0	
+V3	0	12	9	0	0	8	
+V4	0	0	0	7	0	4	
+T	0	0	0	12	0	0	
+
+--- ITERACION 2 ---
+Camino aumentante: S -> V2 -> V4 -> T
+Cuello de botella: 4
+
+Cambios en capacidades residuales:
+S -> V2 : 13 -> 9
+V2 -> S (inverso): 0 -> 4
+V2 -> V4 : 14 -> 10
+V4 -> V2 (inverso): 0 -> 4
+V4 -> T : 4 -> 0
+T -> V4 (inverso): 0 -> 4
+
+Flujo acumulado: 16
+
+--- MATRIZ RESIDUAL ---
+  S	V1	V2	V3	V4	T	
+S	0	4	9	0	0	0	
+V1	12	0	10	0	0	0	
+V2	4	4	0	0	10	0	
+V3	0	12	9	0	0	8	
+V4	0	0	4	7	0	0	
+T	0	0	0	12	4	0	
+
+--- ITERACION 3 ---
+Camino aumentante: S -> V2 -> V4 -> V3 -> T
+Cuello de botella: 7
+
+Cambios en capacidades residuales:
+S -> V2 : 9 -> 2
+V2 -> S (inverso): 4 -> 11
+V2 -> V4 : 10 -> 3
+V4 -> V2 (inverso): 4 -> 11
+V4 -> V3 : 7 -> 0
+V3 -> V4 (inverso): 0 -> 7
+V3 -> T : 8 -> 1
+T -> V3 (inverso): 12 -> 19
+
+Flujo acumulado: 23
+
+--- MATRIZ RESIDUAL ---
+  S	V1	V2	V3	V4	T	
+S	0	4	2	0	0	0	
+V1	12	0	10	0	0	0	
+V2	11	4	0	0	3	0	
+V3	0	12	9	0	7	1	
+V4	0	0	11	0	0	0	
+T	0	0	0	19	4	0	
+
+No existen mas caminos aumentantes.
+
+--- RESULTADO FINAL ---
+Flujo maximo: 23
+
+Flujo / capacidad:
+S -> V1 : 12 / 16
+S -> V2 : 11 / 13
+V1 -> V2 : 0 / 10
+V1 -> V3 : 12 / 12
+V2 -> V1 : 0 / 4
+V2 -> V4 : 11 / 14
+V3 -> V2 : 0 / 9
+V3 -> T : 19 / 20
+V4 -> V3 : 7 / 7
+V4 -> T : 4 / 4
+
+--- CORTE MINIMO ---
+Nodos alcanzables:
+S V1 V2 V4 
+Nodos no alcanzables:
+V3 T 
+
+Arcos del corte minimo:
+V1 -> V3 | Capacidad: 12
+V4 -> V3 | Capacidad: 7
+V4 -> T | Capacidad: 4
+
+Capacidad del corte minimo: 23
+Verificacion correcta.
+Flujo maximo = Corte minimo
+
+--- FIN DEL REPORTE ---

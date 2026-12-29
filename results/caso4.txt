@@ -1,0 +1,80 @@
+====================================
+       UNIVERSIDAD MODELO
+       MATEMATICAS DISCRETAS
+       PROYECTO ORDINARIO
+             EQUIPO 02
+====================================
+
+ALGORITMO FORD-FULKERSON
+
+--- INFORMACION DE LA RED ---
+Cantidad de nodos: 5
+Fuente: O
+Sumidero: U
+
+Nodos:
+1 . A
+2 . E
+3 . I
+4 . O
+5 . U
+
+--- RED ORIGINAL ---
+A -> I | Capacidad: 2
+E -> I | Capacidad: 2
+I -> O | Capacidad: 3
+I -> U | Capacidad: 3
+O -> U | Capacidad: 4
+
+--- MATRIZ DE CAPACIDADES ---
+	A	E	I	O	U	
+A	0	0	2	0	0	
+E	0	0	2	0	0	
+I	0	0	0	3	3	
+O	0	0	0	0	4	
+U	0	0	0	0	0	
+
+--- ITERACION 1 ---
+Camino aumentante: O -> U
+Cuello de botella: 4
+
+Cambios en capacidades residuales:
+O -> U : 4 -> 0
+U -> O (inverso): 0 -> 4
+
+Flujo acumulado: 4
+
+--- MATRIZ RESIDUAL ---
+  A	E	I	O	U	
+A	0	0	2	0	0	
+E	0	0	2	0	0	
+I	0	0	0	3	3	
+O	0	0	0	0	0	
+U	0	0	0	4	0	
+
+No existen mas caminos aumentantes.
+
+--- RESULTADO FINAL ---
+Flujo maximo: 4
+
+Flujo / capacidad:
+A -> I : 0 / 2
+E -> I : 0 / 2
+I -> O : 0 / 3
+I -> U : 0 / 3
+O -> U : 4 / 4
+
+--- CORTE MINIMO ---
+Nodos alcanzables:
+O 
+Nodos no alcanzables:
+A E I U 
+
+Arcos del corte minimo:
+O -> U | Capacidad: 4
+
+Capacidad del corte minimo: 4
+Verificacion correcta.
+Flujo maximo = Corte minimo
+
+--- FIN DEL REPORTE ---
